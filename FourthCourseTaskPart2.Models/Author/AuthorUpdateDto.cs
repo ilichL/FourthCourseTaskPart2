@@ -1,0 +1,16 @@
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace FourthCourseTaskPart2.Models.Author
+{
+    public class AuthorUpdateDto
+    {
+        [Range(1, int.MaxValue)]
+        public int Id { get; set; }
+        [Required]
+        [StringLength(100, MinimumLength = 2, ErrorMessage = "Author name must be from 2 to 100 characters")]
+        public string Name { get; set; }
+        [Required]
+        [DataType(DataType.Date)]
+        public DateTime DateOfBirth { get; set; }
+    }
+}
